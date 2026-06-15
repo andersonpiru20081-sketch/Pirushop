@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sam-Cosmet | Productos Capilares Naturales</title>
+  <style>
+    :root {
+      --verde: #2d6a4f;
+      --verde-claro: #52b788;
+      --verde-suave: #d8f3dc;
+      --dorado: #b7891a;
+      --oscuro: #1b1b1b;
+      --gris: #f4f4f4;
+      --texto: #333;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: var(--texto); background: #fff; }
+
+    /* ───── TOP BAR ───── */
+    .top-bar {
+      background: var(--verde);
+      color: #fff;
+      text-align: center;
+      padding: 7px 16px;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+    }
+    .top-bar a { color: #d8f3dc; text-decoration: none; font-weight: 600; }
+
+    /* ───── HEADER ───── */
+    header {
+      background: #fff;
+      border-bottom: 2px solid var(--verde-suave);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 44px; height: 44px;
+      background: var(--verde);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 20px;
+    }
+    .logo-text { line-height: 1.2; }
+    .logo-text .name { font-size: 20px; font-weight: 800; color: var(--verde); letter-spacing: 0.5px; }
+    .logo-text .sub { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: 1px; }
+    .header-actions {
+      display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    }
+    .tiktok-badge {
+      background: #010101;
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex; align-items: center; gap: 6px;
+      text-decoration: none;
+    }
+    .tiktok-badge span { color: #69C9D0; }
+    .carrito-btn {
+      background: var(--verde);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex; gap: 6px; align-items: center;
+      transition: background .2s;
+    }
+    .carrito-btn:hover { background: var(--verde-claro); }
+
+    /* ───── NAV ───── */
+    nav {
+      background: var(--oscuro);
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 20px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color .2s, background .2s;
+      border-bottom: 3px solid transparent;
+    }
+    nav a:hover, nav a.active { color: var(--verde-claro); border-bottom-color: var(--verde-claro); }
+
+    /* ───── HERO ───── */
+    .hero {
+      background: linear-gradient(135deg, var(--verde) 0%, #1b4332 100%);
+      color: #fff;
+      padding: 70px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '🌿';
+      position: absolute; font-size: 200px; opacity: 0.06;
+      top: -30px; right: -30px; transform: rotate(20deg);
+    }
+    .hero h1 { font-size: 42px; font-weight: 900; margin-bottom: 14px; letter-spacing: -0.5px; }
+    .hero h1 em { color: var(--verde-claro); font-style: normal; }
+    .hero p { font-size: 16px; color: #b7e4c7; max-width: 520px; margin: 0 auto 28px; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-hero {
+      padding: 13px 28px; border-radius: 30px; font-size: 14px; font-weight: 700;
+      cursor: pointer; border: none; transition: all .2s;
+    }
+    .btn-hero.primary { background: var(--verde-claro); color: #fff; }
+    .btn-hero.primary:hover { background: #74c69d; }
+    .btn-hero.outline { background: transparent; border: 2px solid #fff; color: #fff; }
+    .btn-hero.outline:hover { background: rgba(255,255,255,0.1); }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 40px; margin-top: 40px; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat .num { font-size: 28px; font-weight: 900; color: var(--verde-claro); }
+    .stat .lbl { font-size: 12px; color: #b7e4c7; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* ───── SECCIÓN ───── */
+    .section { padding: 50px 40px; max-width: 1200px; margin: 0 auto; }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 30px; flex-wrap: wrap; gap: 10px;
+    }
+    .section-title { font-size: 26px; font-weight: 800; color: var(--oscuro); }
+    .section-title span { color: var(--verde); }
+    .section-subtitle { font-size: 13px; color: #888; margin-top: 4px; }
+    .ver-todos { color: var(--verde); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .ver-todos:hover { text-decoration: underline; }
+
+    /* ───── FILTROS ───── */
+    .filtros {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px;
+    }
+    .filtro-btn {
+      padding: 7px 16px; border-radius: 20px; border: 1.5px solid #ddd;
+      background: #fff; font-size: 13px; cursor: pointer; transition: all .2s;
+      color: #555; font-weight: 500;
+    }
+    .filtro-btn:hover, .filtro-btn.active {
+      background: var(--verde); color: #fff; border-color: var(--verde);
+    }
+
+    /* ───── GRID PRODUCTOS ───── */
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      border: 1px solid #e8e8e8;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      transition: box-shadow .25s, transform .2s;
+      position: relative;
+    }
+    .card:hover {
+      box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+      transform: translateY(-3px);
+    }
+    .card-img {
+      background: linear-gradient(135deg, var(--verde-suave), #b7e4c7);
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 60px;
+      position: relative;
+    }
+    .card-badges {
+      position: absolute; top: 10px; left: 10px;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .badge {
+      font-size: 10px; font-weight: 700; padding: 3px 8px;
+      border-radius: 20px; text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .badge-stock { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+    .badge-agotado { background: #fdecea; color: #c62828; border: 1px solid #ef9a9a; }
+    .badge-nuevo { background: var(--verde); color: #fff; }
+    .badge-promo { background: #ff6b35; color: #fff; }
+    .badge-popular { background: var(--dorado); color: #fff; }
+    .wishlist-btn {
+      position: absolute; top: 10px; right: 10px;
+      background: #fff; border: none; border-radius: 50%;
+      width: 32px; height: 32px; cursor: pointer; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      transition: transform .2s;
+    }
+    .wishlist-btn:hover { transform: scale(1.15); }
+    .card-body { padding: 16px; }
+    .card-cat { font-size: 11px; color: var(--verde); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+    .card-name { font-size: 15px; font-weight: 700; color: var(--oscuro); margin-bottom: 6px; line-height: 1.3; }
+    .card-desc { font-size: 12px; color: #777; line-height: 1.5; margin-bottom: 12px; }
+    .card-stars { color: #f4a700; font-size: 12px; margin-bottom: 10px; }
+    .card-stars span { color: #888; font-size: 11px; margin-left: 4px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .card-precio { font-size: 20px; font-weight: 900; color: var(--verde); }
+    .card-precio del { font-size: 13px; color: #bbb; font-weight: 400; margin-right: 4px; }
+    .btn-add {
+      background: var(--verde); color: #fff; border: none;
+      padding: 9px 16px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: background .2s;
+    }
+    .btn-add:hover { background: var(--verde-claro); }
+    .btn-add.agotado { background: #ccc; cursor: not-allowed; }
+    .card-volumen { font-size: 11px; color: #999; margin-bottom: 10px; }
+
+    /* ───── BENEFICIOS ───── */
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .beneficio {
+      background: var(--gris);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .beneficio .icono { font-size: 36px; margin-bottom: 12px; }
+    .beneficio h4 { font-size: 14px; font-weight: 700; color: var(--oscuro); margin-bottom: 6px; }
+    .beneficio p { font-size: 12px; color: #777; line-height: 1.5; }
+
+    /* ───── BANNER TIKTOK ───── */
+    .tiktok-banner {
+      background: linear-gradient(135deg, #010101 0%, #1a1a2e 100%);
+      color: #fff;
+      padding: 50px 40px;
+      text-align: center;
+      margin: 0;
+    }
+    .tiktok-banner h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+    .tiktok-banner h2 em { color: #69C9D0; font-style: normal; }
+    .tiktok-banner p { color: #aaa; font-size: 14px; margin-bottom: 24px; }
+    .btn-tiktok {
+      background: linear-gradient(135deg, #010101, #333);
+      color: #fff;
+      border: 2px solid #69C9D0;
+      padding: 12px 28px; border-radius: 30px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-tiktok:hover { background: #69C9D0; color: #010101; }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: var(--oscuro);
+      color: #ccc;
+      padding: 40px 40px 20px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto 30px;
+    }
+    footer h4 { color: #fff; margin-bottom: 12px; font-size: 14px; font-weight: 700; }
+    footer a, footer p { font-size: 13px; color: #999; text-decoration: none; display: block; margin-bottom: 6px; line-height: 1.6; }
+    footer a:hover { color: var(--verde-claro); }
+    .footer-bottom {
+      border-top: 1px solid #333;
+      padding-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #555;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-logo { font-size: 22px; font-weight: 900; color: var(--verde-claro); margin-bottom: 8px; }
+    .social-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .social-link {
+      padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;
+      text-decoration: none; display: inline-block;
+    }
+    .social-tiktok { background: #010101; color: #69C9D0; border: 1px solid #333; }
+    .social-insta { background: #833ab4; color: #fff; }
+    .social-wp { background: #25d366; color: #fff; }
+
+    /* ───── TOAST ───── */
+    #toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--verde); color: #fff;
+      padding: 12px 22px; border-radius: 10px;
+      font-size: 14px; font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+      opacity: 0; transform: translateY(20px);
+      transition: all .3s;
+      z-index: 9999;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 600px) {
+      header { padding: 12px 16px; }
+      .hero { padding: 40px 16px; }
+      .hero h1 { font-size: 28px; }
+      .section { padding: 30px 16px; }
+      nav a { padding: 10px 12px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  🌿 Productos capilares 100% naturales — Seguinos en TikTok
+  <a href="https://www.tiktok.com/@samcosmet1" target="_blank"> @samcosmet1</a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-icon">🌿</div>
+    <div class="logo-text">
+      <div class="name">Sam-Cosmet</div>
+      <div class="sub">Productos Capilares Naturales</div>
+    </div>
+  </a>
+  <div class="header-actions">
+    <a href="https://www.tiktok.com/@samcosmet1" target="_blank" class="tiktok-badge">
+      ▶ TikTok <span>@samcosmet1</span>
+    </a>
+    <button class="carrito-btn" onclick="showToast('🛒 Carrito abierto')">
+      🛒 Carrito <span id="cart-count" style="background:#fff;color:var(--verde);border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio" class="active">Inicio</a>
+  <a href="#productos">Todos los productos</a>
+  <a href="#shampoos">Shampoos</a>
+  <a href="#tratamientos">Tratamientos</a>
+  <a href="#kits">Kits</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="inicio">
+  <h1>Cuida tu cabello<br>con lo mejor de <em>la naturaleza</em></h1>
+  <p>Fórmulas artesanales con ortiga, romero y extractos naturales. Probado y recomendado por miles de paraguayos.</p>
+  <div class="hero-btns">
+    <button class="btn-hero primary" onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">Ver productos 🌿</button>
+    <a href="https://www.tiktok.com/@samcosmet1" target="_blank"><button class="btn-hero outline">▶ Ver TikTok</button></a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">5K+</div><div class="lbl">Clientes felices</div></div>
+    <div class="stat"><div class="num">100%</div><div class="lbl">Natural</div></div>
+    <div class="stat"><div class="num">12+</div><div class="lbl">Productos</div></div>
+    <div class="stat"><div class="num">🇵🇾</div><div class="lbl">Hecho en Paraguay</div></div>
+  </div>
+</div>
+
+<!-- BENEFICIOS -->
+<div style="background: var(--gris); padding: 14px 0;">
+  <div class="section" style="padding-top:40px; padding-bottom:40px;">
+    <div class="beneficios-grid">
+      <div class="beneficio">
+        <div class="icono">🌿</div>
+        <h4>100% Natural</h4>
+        <p>Extractos de ortiga, romero, aloe vera y más hierbas naturales.</p>
+      </div>
+      <div class="beneficio">
+        <div class="icono">🚚</div>
+        <h4>Envíos a todo Paraguay</h4>
+        <p>Entrega rápida y segura a cualquier departamento del país.</p>
+      </div>
+      <div class="beneficio">
+        <div class="icono">✅</div>
+        <h4>Resultados comprobados</h4>
+        <p>Testimonios reales de clientes satisfechos en TikTok.</p>
+      </div>
+      <div class="beneficio">
+        <div class="icono">💬</div>
+        <h4>Atención personalizada</h4>
+        <p>Asesoramiento por WhatsApp para encontrar el producto ideal.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTOS -->
+<div class="section" id="productos">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Nuestros <span>Productos</span></div>
+      <div class="section-subtitle">Fórmulas naturales para cada tipo de cabello</div>
+    </div>
+    <a href="#productos" class="ver-todos">Ver todos →</a>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="filtros">
+    <button class="filtro-btn active" onclick="filtrar('todos', this)">Todos</button>
+    <button class="filtro-btn" onclick="filtrar('shampoo', this)">Shampoos</button>
+    <button class="filtro-btn" onclick="filtrar('tratamiento', this)">Tratamientos</button>
+    <button class="filtro-btn" onclick="filtrar('kit', this)">Kits</button>
+    <button class="filtro-btn" onclick="filtrar('caida', this)">Anticaída</button>
+  </div>
+
+  <div class="productos-grid" id="grid">
+
+    <!-- 1 -->
+    <div class="card" data-cat="shampoo caida">
+      <div class="card-img">
+        🧴
+        <div class="card-badges">
+          <span class="badge badge-popular">⭐ Popular</span>
+          <span class="badge badge-stock">✔ En Stock</span>
+        </div>
+        <button class="wishlist-btn" onclick="showToast('❤️ Guardado en favoritos')">♥</button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Shampoo</div>
+        <div class="card-name">Shampoo Ortiga & Romero</div>
+        <div class="card-volumen">📦 1 Litro</div>
+        <div class="card-desc">Limpieza profunda desde la raíz. Reduce la caída y estimula el crecimiento capilar.</div>
+        <div class="card-stars">★★★★★ <span>(124 reseñas)</span></div>
+        <div class="card-footer">
+          <div class="card-precio">₲30.000</div>
+          <button class="btn-add" onclick="addCart(this, 'Shampoo Ortiga & Romero')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card" data-cat="shampoo caida">
+      <div class="card-img" style="background: linear-gradient(135deg,#e8f5e9,#c8e6c9);">
+        🌱
+        <div class="card-badges">
+          <span class="badge badge-nuevo">🆕 Nuevo</span>
+          <span class="badge badge-stock">✔ En Stock</span>
+        </div>
+        <button class="wishlist-btn" onclick="showToast('❤️ Guardado en favoritos')">♥</button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Shampoo</div>
+        <div class="card-name">Shampoo Ortiga & Romero 500ml</div>
+        <div class="card-volumen">📦 500 ml</div>
+        <div class="card-desc">La misma fórmula poderosa en tamaño personal. Ideal para probar por primera vez.</div>
+        <div class="card-stars">★★★★★ <span>(89 reseñas)</span></div>
+        <div class="card-footer">
+          <div class="card-precio">₲18.000</div>
+          <button class="btn-add" onclick="addCart(this, 'Shampoo Ortiga & Romero 500ml')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card" data-cat="shampoo">
+      <div class="card-img" style="background: linear-gradient(135deg,#fff9c4,#fff59d);">
+        🧴
+        <div class="card-badges">
+          <span class="badge badge-promo">🔥 Promo</span>
+          <span class="badge badge-stock">✔ En Stock</span>
+        </div>
+        <button class="wishlist-btn" onclick="showToast('❤️ Guardado en favoritos')">♥</button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Shampoo</div>
+        <div class="card-name">Shampoo Aloe Vera & Romero</div>
+        <div class="card-volumen">📦 1 Litro</div>
+        <div class="card-desc">Hidratación intensa con aloe vera + el poder anticaída del romero. Para cabello seco.</div>
+        <div class="card-stars">★★★★☆ <span>(67 reseñas)</span></div>
+        <div class="card-footer">
+          <div class="card-precio"><del>₲32.000</del> ₲26.000</div>
+          <button class="btn-add" onclick="addCart(this, 'Shampoo Aloe Vera & Romero')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card" data-cat="shampoo caida">
+      <div class="card-img" style="background: linear-gradient(135deg,#fce4ec,#f8bbd0);">
+        🌸
+        <div class="card-badges">
+          <span class="badge badge-stock">✔ En Stock</span>
+        </div>
+        <button class="wishlist-btn" onclick="showToast('❤️ Guardado en favoritos')">♥</button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Shampoo</div>
+        <div class="card-name">Shampoo Cebolla Anticaída</div>
+        <div class="card-volumen">📦 1 Litro</div>
+        <div class="card-desc">Extracto de cebolla + romero para detener la caída de forma efectiva y natural.</div>
+        <div class="card-stars">★★★★★ <span>(201 reseñas)</span></div>
+        <div class="card-footer">
+          <div class="card-precio">₲28.000</div>
+          <button class="btn-add" onclick="addCart(this, 'Shampoo Cebolla Anticaída')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card" data-cat="tratamiento">
+      <div class="card-img" style="background: linear-gradient(135deg,#e3f2fd,#bbdefb);">
+        💧
+        <div class="card-badges">
+          <span class="badge badge-stock">✔ En Stock</span>
+        </div>
+        <button class="wishlist-btn" onclick="showToast('❤️ Guardado en favoritos')">♥</button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Tratamiento</div>
+        <div class="card-name">Mascarilla Capilar Romero & Argán</div>
+        <div class="card-volumen">📦 500 g</div>
+        <div class="card-desc">Nutrición profunda para cabello dañado. Deja el cabello suave y brillante desde la primera aplicación.</div>
+        <div class="card-stars">★★★★★ <span>(78 reseñas)</span></div>
+        <div class="card-footer">
+          <div class="card-precio">₲35.000</div>
+          <button class="btn-add" onclick="addCart(this, 'Mascarilla Capilar Romero & Argán')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card" data-cat="tratamiento caida">
+      <div class="card-img" style="background: linear-gradient(135deg,#ede7f6,#d1c4e9);">
+        🌾
+        <div class="card-badges">
+          <span class="badge badge-stock">✔ En Stock</span>
+        </div>
+        <button class="wishlist-btn" onclick="showToast('❤️ Guardado en favoritos')">♥</button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Tratamiento</div>
+        <div class="card-name">Tónico Capilar Ortiga Concentrado</div>
+        <div class="card-volumen">📦 200 ml</div>
+        <div class="card-desc">Aplicación directa en el cuero cabelludo. Reactiva el bulbo piloso y estimula la circulación sanguínea.</div>
+        <div class="card-stars">★★★★☆ <span>(45 reseñas)</span></div>
+        <div class="card-footer">
+          <div class="card-precio">₲22.000</div>
+          <button class="btn-add" onclick="addCart(this, 'Tónico Capilar Ortiga Concentrado')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card" data-cat="tratamiento">
+      <div class="card-img" style="background: linear-gradient(135deg,#fff3e0,#ffe0b2);">
+        🥥
+        <div class="card-badges">
+          <span class="badge badge-agotado">✖ Agotado</span>
+        </div>
+        <button class="wishlist-btn" onclick="showToast('❤️ Guardado en favoritos')">♥</button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Tratamiento</div>
+        <div class="card-name">Aceite Capilar Coco & Romero</div>
+        <div class="card-volumen">📦 100 ml</div>
+        <div class="card-desc">Aceite nutritivo para puntas y cabello seco. Aporta brillo y suavidad sin pesar el cabello.</div>
+        <div class="card-stars">★★★★★ <span>(53 reseñas)</span></div>
+        <div class="card-footer">
+          <div class="card-precio">₲25.000</div>
+          <button class="btn-add agotado" disabled>Sin Stock</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="card" data-cat="kit caida">
+      <div class="card-img" style="background: linear-gradient(135deg,#d8f3dc,#b7e4c7);">
+        🎁
+        <div class="card-badges">
+          <span class="badge badge-popular">⭐ Popular</span>
+          <span class="badge badge-stock">✔ En Stock</span>
+        </div>
+        <button class="wishlist-btn" onclick="showToast('❤️ Guardado en favoritos')">♥</button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Kit</div>
+        <div class="card-name">Kit Anticaída Completo</div>
+        <div class="card-volumen">📦 Shampoo 1L + Tónico 200ml + Mascarilla 250g</div>
+        <div class="card-desc">El combo ideal para combatir la caída. Shampoo ortiga & romero + tónico + mascarilla nutritiva.</div>
+        <div class="card-stars">★★★★★ <span>(142 reseñas)</span></div>
+        <div class="card-footer">
+          <div class="card-precio"><del>₲87.000</del> ₲70.000</div>
+          <button class="btn-add" onclick="addCart(this, 'Kit Anticaída Completo')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="card" data-cat="kit">
+      <div class="card-img" style="background: linear-gradient(135deg,#fce4ec,#ffe0b2);">
+        🎀
+        <div class="card-badges">
+          <span class="badge badge-nuevo">🆕 Nuevo</span>
+          <span class="badge badge-stock">✔ En Stock</span>
+        </div>
+        <button class="wishlist-btn" onclick="showToast('❤️ Guardado en favoritos')">♥</button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Kit</div>
+        <div class="card-name">Kit Hidratación Total</div>
+        <div class="card-volumen">📦 Shampoo Aloe 1L + Mascarilla Argán 500g</div>
+        <div class="card-desc">Combo especial para cabello seco y dañado. Hidratación profunda desde la primera semana.</div>
+        <div class="card-stars">★★★★☆ <span>(38 reseñas)</span></div>
+        <div class="card-footer">
+          <div class="card-precio"><del>₲71.000</del> ₲58.000</div>
+          <button class="btn-add" onclick="addCart(this, 'Kit Hidratación Total')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="card" data-cat="shampoo">
+      <div class="card-img" style="background: linear-gradient(135deg,#e0f7fa,#b2ebf2);">
+        🌊
+        <div class="card-badges">
+          <span class="badge badge-stock">✔ En Stock</span>
+        </div>
+        <button class="wishlist-btn" onclick="showToast('❤️ Guardado en favoritos')">♥</button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Shampoo</div>
+        <div class="card-name">Shampoo Anticaspa Mentol & Ortiga</div>
+        <div class="card-volumen">📦 1 Litro</div>
+        <div class="card-desc">Elimina la caspa y regula el cuero cabelludo graso. Sensación refrescante de larga duración.</div>
+        <div class="card-stars">★★★★☆ <span>(61 reseñas)</span></div>
+        <div class="card-footer">
+          <div class="card-precio">₲30.000</div>
+          <button class="btn-add" onclick="addCart(this, 'Shampoo Anticaspa Mentol & Ortiga')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="card" data-cat="tratamiento">
+      <div class="card-img" style="background: linear-gradient(135deg,#f3e5f5,#e1bee7);">
+        💜
+        <div class="card-badges">
+          <span class="badge badge-promo">🔥 Promo</span>
+          <span class="badge badge-stock">✔ En Stock</span>
+        </div>
+        <button class="wishlist-btn" onclick="showToast('❤️ Guardado en favoritos')">♥</button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Tratamiento</div>
+        <div class="card-name">Acondicionador Natural Romero</div>
+        <div class="card-volumen">📦 1 Litro</div>
+        <div class="card-desc">Complemento ideal para el shampoo. Hidrata, desenreda y deja el cabello brillante y manejable.</div>
+        <div class="card-stars">★★★★★ <span>(95 reseñas)</span></div>
+        <div class="card-footer">
+          <div class="card-precio"><del>₲28.000</del> ₲22.000</div>
+          <button class="btn-add" onclick="addCart(this, 'Acondicionador Natural Romero')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="card" data-cat="kit caida">
+      <div class="card-img" style="background: linear-gradient(135deg,#1b4332,#2d6a4f);">
+        👑
+        <div class="card-badges">
+          <span class="badge badge-popular">⭐ Top Ventas</span>
+          <span class="badge badge-stock">✔ En Stock</span>
+        </div>
+        <button class="wishlist-btn" onclick="showToast('❤️ Guardado en favoritos')">♥</button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">Kit Premium</div>
+        <div class="card-name">Kit Sam-Cosmet Completo ⭐</div>
+        <div class="card-volumen">📦 Shampoo + Acondicionador + Tónico + Mascarilla</div>
+        <div class="card-desc">Todo lo que tu cabello necesita en un solo kit. El más vendido de nuestra tienda.</div>
+        <div class="card-stars">★★★★★ <span>(310 reseñas)</span></div>
+        <div class="card-footer">
+          <div class="card-precio"><del>₲115.000</del> ₲90.000</div>
+          <button class="btn-add" onclick="addCart(this, 'Kit Sam-Cosmet Completo')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BANNER TIKTOK -->
+<div class="tiktok-banner">
+  <h2>Mirá nuestros videos en <em>TikTok</em></h2>
+  <p>Resultados reales, testimonios de clientes y tips capilares todos los días en @samcosmet1</p>
+  <a href="https://www.tiktok.com/@samcosmet1" target="_blank">
+    <button class="btn-tiktok">▶ Ir a TikTok @samcosmet1</button>
+  </a>
+</div>
+
+<!-- CONTACTO -->
+<div class="section" id="contacto" style="background:#fafafa;">
+  <div style="max-width:600px; margin:0 auto; text-align:center;">
+    <div class="section-title">¿Necesitás <span>ayuda?</span></div>
+    <p style="color:#777; margin:12px 0 28px; font-size:14px; line-height:1.7;">
+      Contactanos por WhatsApp para asesoramiento personalizado o consultas sobre pedidos y envíos.
+    </p>
+    <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+      <a href="https://wa.me/595900000000" target="_blank">
+        <button class="btn-add" style="padding:13px 24px; font-size:14px; border-radius:30px; background:#25d366;">
+          💬 WhatsApp
+        </button>
+      </a>
+      <a href="https://www.tiktok.com/@samcosmet1" target="_blank">
+        <button class="btn-add" style="padding:13px 24px; font-size:14px; border-radius:30px; background:#010101;">
+          ▶ TikTok
+        </button>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">🌿 Sam-Cosmet</div>
+      <p>Productos capilares naturales hechos en Paraguay. Calidad artesanal, resultados reales.</p>
+      <br>
+      <div class="social-links">
+        <a href="https://www.tiktok.com/@samcosmet1" class="social-link social-tiktok" target="_blank">▶ TikTok</a>
+        <a href="#" class="social-link social-wp">💬 WhatsApp</a>
+      </div>
+    </div>
+    <div>
+      <h4>Productos</h4>
+      <a href="#">Shampoos Naturales</a>
+      <a href="#">Mascarillas Capilares</a>
+      <a href="#">Tónicos Anticaída</a>
+      <a href="#">Acondicionadores</a>
+      <a href="#">Kits y Combos</a>
+    </div>
+    <div>
+      <h4>Información</h4>
+      <a href="#">Envíos y entregas</a>
+      <a href="#">Política de devolución</a>
+      <a href="#">Preguntas frecuentes</a>
+      <a href="#">Cómo usar nuestros productos</a>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <p>📍 Paraguay</p>
+      <p>📱 Consultá por WhatsApp</p>
+      <p>🕐 Lun – Vie: 8:00 a 18:00</p>
+      <p>📦 Envíos a todo el país</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Sam-Cosmet | Todos los derechos reservados | TikTok: <a href="https://www.tiktok.com/@samcosmet1" style="color:var(--verde-claro);">@samcosmet1</a>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="cerrarModal()" style="
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,0.55); z-index:1000;
+  backdrop-filter: blur(3px);
+"></div>
+
+<!-- MODAL CARRITO -->
+<div id="modal-carrito" style="
+  display:none; position:fixed; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  background:#fff; border-radius:18px;
+  width:92%; max-width:480px;
+  z-index:1001; box-shadow:0 20px 60px rgba(0,0,0,0.25);
+  overflow:hidden;
+  max-height:90vh; overflow-y:auto;
+">
+  <!-- Header modal -->
+  <div style="background:linear-gradient(135deg,var(--verde),#1b4332); padding:22px 28px; position:relative;">
+    <div style="color:#fff; font-size:19px; font-weight:800;">🛒 Finalizar Pedido</div>
+    <div style="color:#b7e4c7; font-size:13px; margin-top:4px;">Completá tus datos para coordinar la entrega</div>
+    <button onclick="cerrarModal()" style="
+      position:absolute; top:16px; right:18px;
+      background:rgba(255,255,255,0.15); border:none; color:#fff;
+      width:30px; height:30px; border-radius:50%; font-size:16px;
+      cursor:pointer; line-height:1;
+    ">✕</button>
+  </div>
+
+  <div style="padding:24px 28px;">
+
+    <!-- Resumen del carrito -->
+    <div id="resumen-carrito" style="
+      background:var(--gris); border-radius:10px;
+      padding:14px 16px; margin-bottom:20px;
+    ">
+      <div style="font-size:13px; font-weight:700; color:var(--oscuro); margin-bottom:10px;">📦 Tu pedido:</div>
+      <div id="lista-items" style="font-size:13px; color:#555; line-height:2;"></div>
+      <div style="border-top:1px solid #ddd; margin-top:10px; padding-top:10px; display:flex; justify-content:space-between;">
+        <span style="font-weight:700; color:var(--oscuro);">Total estimado:</span>
+        <span id="total-precio" style="font-weight:900; color:var(--verde); font-size:16px;"></span>
+      </div>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div style="font-size:13px; font-weight:700; color:var(--oscuro); margin-bottom:14px;">👤 Datos de entrega</div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+      <div>
+        <label style="font-size:12px; font-weight:600; color:#555; display:block; margin-bottom:5px;">Nombre *</label>
+        <input id="f-nombre" type="text" placeholder="Ej: María" style="
+          width:100%; padding:11px 13px; border:1.5px solid #ddd;
+          border-radius:8px; font-size:13px; outline:none;
+          transition: border-color .2s;
+        " onfocus="this.style.borderColor='var(--verde)'" onblur="this.style.borderColor='#ddd'"/>
+      </div>
+      <div>
+        <label style="font-size:12px; font-weight:600; color:#555; display:block; margin-bottom:5px;">Apellido *</label>
+        <input id="f-apellido" type="text" placeholder="Ej: González" style="
+          width:100%; padding:11px 13px; border:1.5px solid #ddd;
+          border-radius:8px; font-size:13px; outline:none;
+          transition: border-color .2s;
+        " onfocus="this.style.borderColor='var(--verde)'" onblur="this.style.borderColor='#ddd'"/>
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <label style="font-size:12px; font-weight:600; color:#555; display:block; margin-bottom:5px;">📱 Teléfono / WhatsApp *</label>
+      <input id="f-telefono" type="tel" placeholder="Ej: 0981 123 456" style="
+        width:100%; padding:11px 13px; border:1.5px solid #ddd;
+        border-radius:8px; font-size:13px; outline:none;
+        transition: border-color .2s;
+      " onfocus="this.style.borderColor='var(--verde)'" onblur="this.style.borderColor='#ddd'"/>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <label style="font-size:12px; font-weight:600; color:#555; display:block; margin-bottom:5px;">📍 Ubicación / Dirección *</label>
+      <input id="f-ubicacion" type="text" placeholder="Ej: Barrio San Pablo, Asunción" style="
+        width:100%; padding:11px 13px; border:1.5px solid #ddd;
+        border-radius:8px; font-size:13px; outline:none;
+        transition: border-color .2s;
+      " onfocus="this.style.borderColor='var(--verde)'" onblur="this.style.borderColor='#ddd'"/>
+      <div style="margin-top:6px;">
+        <button onclick="obtenerUbicacion()" style="
+          background:none; border:1.5px solid var(--verde); color:var(--verde);
+          padding:6px 14px; border-radius:20px; font-size:12px; font-weight:600;
+          cursor:pointer; transition:all .2s;
+        " onmouseover="this.style.background='var(--verde-suave)'" onmouseout="this.style.background='none'">
+          🗺️ Usar mi ubicación actual
+        </button>
+        <span id="gps-status" style="font-size:11px; color:#888; margin-left:8px;"></span>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <label style="font-size:12px; font-weight:600; color:#555; display:block; margin-bottom:5px;">🏠 Referencia del lugar</label>
+      <textarea id="f-referencia" placeholder="Ej: Casa de portón azul, frente a la farmacia, segundo piso..." style="
+        width:100%; padding:11px 13px; border:1.5px solid #ddd;
+        border-radius:8px; font-size:13px; outline:none; resize:vertical;
+        min-height:80px; font-family:inherit;
+        transition: border-color .2s;
+      " onfocus="this.style.borderColor='var(--verde)'" onblur="this.style.borderColor='#ddd'"></textarea>
+    </div>
+
+    <!-- Error -->
+    <div id="form-error" style="
+      display:none; background:#fdecea; border:1px solid #ef9a9a;
+      color:#c62828; padding:10px 14px; border-radius:8px;
+      font-size:13px; margin-bottom:14px;
+    "></div>
+
+    <!-- Botón confirmar -->
+    <button onclick="confirmarPedido()" style="
+      width:100%; background:var(--verde); color:#fff; border:none;
+      padding:14px; border-radius:10px; font-size:15px; font-weight:800;
+      cursor:pointer; transition:background .2s; letter-spacing:0.3px;
+    " onmouseover="this.style.background='#1b4332'" onmouseout="this.style.background='var(--verde)'">
+      ✅ Confirmar pedido por WhatsApp
+    </button>
+    <p style="text-align:center; font-size:11px; color:#aaa; margin-top:10px;">
+      Tu pedido se enviará directamente por WhatsApp a Sam-Cosmet
+    </p>
+  </div>
+</div>
+
+<!-- MODAL ÉXITO -->
+<div id="modal-exito" style="
+  display:none; position:fixed; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  background:#fff; border-radius:18px;
+  width:90%; max-width:380px;
+  z-index:1002; box-shadow:0 20px 60px rgba(0,0,0,0.25);
+  text-align:center; padding:40px 28px;
+">
+  <div style="font-size:60px; margin-bottom:16px;">🎉</div>
+  <div style="font-size:20px; font-weight:800; color:var(--verde); margin-bottom:10px;">¡Pedido enviado!</div>
+  <div style="font-size:14px; color:#777; line-height:1.7; margin-bottom:24px;">
+    Tu pedido fue enviado por WhatsApp. El equipo de <strong>Sam-Cosmet</strong> se va a comunicar con vos a la brevedad para coordinar la entrega. 🌿
+  </div>
+  <button onclick="cerrarExito()" style="
+    background:var(--verde); color:#fff; border:none;
+    padding:12px 28px; border-radius:30px; font-size:14px;
+    font-weight:700; cursor:pointer;
+  ">Volver a la tienda</button>
+</div>
+
+<script>
+  let cartCount = 0;
+  let carrito = []; // { nombre, precio }
+
+  // Precios de referencia por nombre de producto
+  const precios = {
+    'Shampoo Ortiga & Romero': 30000,
+    'Shampoo Ortiga & Romero 500ml': 18000,
+    'Shampoo Aloe Vera & Romero': 26000,
+    'Shampoo Cebolla Anticaída': 28000,
+    'Mascarilla Capilar Romero & Argán': 35000,
+    'Tónico Capilar Ortiga Concentrado': 22000,
+    'Shampoo Anticaspa Mentol & Ortiga': 30000,
+    'Acondicionador Natural Romero': 22000,
+    'Kit Anticaída Completo': 70000,
+    'Kit Hidratación Total': 58000,
+    'Kit Sam-Cosmet Completo': 90000,
+  };
+
+  function addCart(btn, nombre) {
+    cartCount++;
+    document.getElementById('cart-count').textContent = cartCount;
+    carrito.push({ nombre, precio: precios[nombre] || 0 });
+    showToast('✅ ' + nombre + ' agregado al carrito');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function filtrar(cat, btn) {
+    document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#grid .card').forEach(card => {
+      card.style.display = (cat === 'todos' || card.dataset.cat.includes(cat)) ? '' : 'none';
+    });
+  }
+
+  // Abrir modal carrito
+  document.querySelector('.carrito-btn').addEventListener('click', function() {
+    if (carrito.length === 0) {
+      showToast('🛒 Tu carrito está vacío. ¡Agregá productos primero!');
+      return;
+    }
+    // Llenar resumen
+    const lista = document.getElementById('lista-items');
+    lista.innerHTML = carrito.map(i =>
+      `<div style="display:flex;justify-content:space-between;">
+        <span>🌿 ${i.nombre}</span>
+        <span style="font-weight:600;color:var(--verde);">₲${i.precio.toLocaleString()}</span>
+      </div>`
+    ).join('');
+    const total = carrito.reduce((s, i) => s + i.precio, 0);
+    document.getElementById('total-precio').textContent = '₲' + total.toLocaleString();
+
+    document.getElementById('overlay').style.display = 'block';
+    document.getElementById('modal-carrito').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  });
+
+  function cerrarModal() {
+    document.getElementById('overlay').style.display = 'none';
+    document.getElementById('modal-carrito').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  function cerrarExito() {
+    document.getElementById('overlay').style.display = 'none';
+    document.getElementById('modal-exito').style.display = 'none';
+    document.body.style.overflow = '';
+    // Resetear carrito
+    carrito = [];
+    cartCount = 0;
+    document.getElementById('cart-count').textContent = '0';
+    // Limpiar form
+    ['f-nombre','f-apellido','f-telefono','f-ubicacion','f-referencia'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+  }
+
+  function obtenerUbicacion() {
+    const status = document.getElementById('gps-status');
+    if (!navigator.geolocation) {
+      status.textContent = '❌ GPS no disponible en este dispositivo';
+      return;
+    }
+    status.textContent = '📡 Obteniendo ubicación...';
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        const { latitude, longitude } = pos.coords;
+        document.getElementById('f-ubicacion').value = `Lat: ${latitude.toFixed(5)}, Lon: ${longitude.toFixed(5)}`;
+        status.textContent = '✅ Ubicación obtenida';
+      },
+      err => {
+        status.textContent = '❌ No se pudo obtener la ubicación. Ingresala manualmente.';
+      }
+    );
+  }
+
+  function confirmarPedido() {
+    const nombre    = document.getElementById('f-nombre').value.trim();
+    const apellido  = document.getElementById('f-apellido').value.trim();
+    const telefono  = document.getElementById('f-telefono').value.trim();
+    const ubicacion = document.getElementById('f-ubicacion').value.trim();
+    const referencia= document.getElementById('f-referencia').value.trim();
+    const errDiv    = document.getElementById('form-error');
+
+    // Validación
+    if (!nombre || !apellido || !telefono || !ubicacion) {
+      errDiv.textContent = '⚠️ Por favor completá todos los campos obligatorios (*).';
+      errDiv.style.display = 'block';
+      return;
+    }
+    errDiv.style.display = 'none';
+
+    // Armar mensaje para WhatsApp
+    const total = carrito.reduce((s, i) => s + i.precio, 0);
+    const items = carrito.map(i => `• ${i.nombre} — ₲${i.precio.toLocaleString()}`).join('\n');
+    const msg = encodeURIComponent(
+      `🌿 *Nuevo pedido - Sam-Cosmet*\n\n` +
+      `👤 *Nombre:* ${nombre} ${apellido}\n` +
+      `📱 *Teléfono:* ${telefono}\n` +
+      `📍 *Ubicación:* ${ubicacion}\n` +
+      `🏠 *Referencia:* ${referencia || 'Sin referencia'}\n\n` +
+      `📦 *Productos:*\n${items}\n\n` +
+      `💰 *Total: ₲${total.toLocaleString()}*\n\n` +
+      `¡Hola! Quisiera hacer este pedido. 😊`
+    );
+
+    // Abrir WhatsApp (número de Sam-Cosmet — reemplazar con el real)
+    window.open(`https://wa.me/595900000000?text=${msg}`, '_blank');
+
+    // Mostrar modal éxito
+    document.getElementById('modal-carrito').style.display = 'none';
+    document.getElementById('modal-exito').style.display = 'block';
+  }
+
+  // Smooth scroll nav
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href.startsWith('#')) {
+        e.preventDefault();
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        this.classList.add('active');
+        const el = document.querySelector(href);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
